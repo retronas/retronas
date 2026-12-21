@@ -404,6 +404,26 @@ system_map:
     retrodeck: macintosh
     romm: mac
     pretty_name: Apple Macintosh
+  - src: apple/macintoshiicx
+    last: ''
+    mister: MACIICX
+    retropie: ''
+    batocera: ''
+    recalbox: ''
+    retroarch: ''
+    ops2l: ''
+    ps3netsrv: ''
+    fspd: ''
+    emuelec: ''
+    smdb: ''
+    freestation: ''
+    analoguepocket: ''
+    emudeck: ''
+    igdb: ''
+    replayfpgaarcade: ''
+    retrodeck: ''
+    romm: ''
+    pretty_name: Apple Macintosh IIcx
   - src: apple/macintoshlc
     last: ''
     mister: MacLC
