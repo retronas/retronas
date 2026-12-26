@@ -3,9 +3,6 @@
 SRCDIR="{{ retronas_root }}/src"
 BINDIR="{{ retronas_root }}/bin"
 
-#echo "Installing prerequisite packages..."
-#apt install -y curl wget make gcc g++ automake autoconf build-essential unzip libmbedtls-dev libmbedtls12 meson ninja-build
-
 echo "Configuring build directories..."
 rm -rf "${SRCDIR}"
 mkdir -p "${SRCDIR}"
@@ -13,11 +10,11 @@ cd "${SRCDIR}"
 
 echo "Downloading ps3netsrv source code..."
 
-SOURCECODE=$( curl -kLs https://api.github.com/repos/aldostools/webMAN-MOD/releases | jq -r ".[0].assets | map(select(.name | match (\"ps3netsrv_[0-9]{8}.zip\")))[-1] | .browser_download_url" )
-[ -z "$SOURCECODE" ] && echo "Couldn't get source code name" && exit 1
+SOURCECODE=$( curl -kLs https://api.github.com/repos/aldostools/webMAN-MOD/releases | jq -r ".[0].assets | map(select(.name | match (\"ps3netsrv_[0-9]{8}_linux.zip\")))[-1] | .browser_download_url" )
 
-echo $SOURCECODE
-#curl -OJL "https://github.com/${SOURCECODE}"
+[ -z "$SOURCECODE" ] && echo "Couldn't get source code name" && exit 1
+[ "$SOURCECODE" == "null" ] && echo "Failed to find source code link, most likely something has changed on ps3netsrv repo, contact retronas maintainer" && exit 1
+
 curl -OJL "${SOURCECODE}"
 unzip ps3netsrv*.zip
 cd ps3netsrv*/src
